@@ -4,6 +4,8 @@ Sanitized public copy of a real-time signal detection and market-monitoring syst
 
 Enterprise-grade stock news signal detection system with real-time monitoring, Telegram notifications, and backtesting capabilities.
 
+This public copy keeps the core detection, scoring, backtesting, and CLI flows while excluding local databases, logs, reports, runtime state, and private credentials.
+
 ## Features
 
 - **Real-time Monitoring**: Stream and process stock news from Benzinga Pro API
@@ -51,6 +53,11 @@ cp .env.example .env
 # Initialize database
 python -m src.cli.main init
 ```
+
+## Public copy scope
+
+- Included: source code, CLI, config, tests, and environment templates
+- Excluded: local `.env`, SQLite databases, logs, reports, and runtime state files
 
 ## Configuration
 
@@ -155,7 +162,7 @@ python -m src.cli.main test "FDA Approves XYZ Drug" --body "The FDA has granted 
 ## Project Structure
 
 ```
-stocktrading/
+automated-stocktrading-bot/
 ├── src/
 │   ├── core/           # Models, enums, constants
 │   ├── detectors/      # Catalyst detection modules
@@ -169,8 +176,8 @@ stocktrading/
 │   └── cli/            # Command line interface
 ├── config/
 │   └── config.yaml     # Configuration file
-├── data/               # SQLite database
-├── logs/               # Log files
+├── data/               # Local runtime artifacts are ignored in this public copy
+├── logs/               # Local logs are ignored
 └── tests/              # Unit tests
 ```
 
