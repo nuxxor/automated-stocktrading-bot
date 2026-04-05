@@ -1,0 +1,159 @@
+# Stock Trading Signal Processor Configuration
+# ===========================================
+
+# Database settings
+database:
+  path: data/stocktrading.db
+  backup_enabled: true
+  backup_interval_hours: 24
+
+# Benzinga Pro API settings
+benzinga:
+  # API key is loaded from environment: BENZINGA_API_KEY
+  poll_interval_seconds: 30
+  channels:
+    - News
+    - Press Releases
+  rate_limit_pause_seconds: 60
+
+# Telegram notification settings
+telegram:
+  # Bot token and chat ID are loaded from environment:
+  # TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+  min_confidence: 60
+  send_daily_summary: true
+  daily_summary_hour: 18  # UTC hour to send daily summary
+
+  # Delivery settings (intelligent batching)
+  delivery:
+    batch_window_minutes: 15
+    max_batch_size: 5
+    enable_batching: true
+    critical_confidence: 90    # Send immediately
+    high_confidence: 75        # Batch
+    medium_confidence: 60      # Summary only
+
+    # Quiet hours (no notifications except emergencies)
+    quiet_hours:
+      enabled: true
+      start: "22:00"
+      end: "08:00"
+      emergency_override_confidence: 95
+
+    # Display options
+    compact_mode: false
+    show_enrichment: true
+    enable_buttons: true
+
+# Signal processing settings
+processing:
+  # Minimum confidence threshold for signals
+  min_confidence: 60
+
+  # Enable/disable specific catalyst types
+  enabled_catalysts:
+    - MA_TARGET
+    - EARNINGS_BEAT
+    - FDA_APPROVAL
+    - MAJOR_CONTRACT
+    - ANALYST_UPGRADE
+    - INDEX_ADDITION
+    - BUYBACK
+    - DIVIDEND
+    - ACTIVIST_STAKE
+    - PARTNERSHIP
+
+  # Deduplication settings
+  dedup_window_hours: 24
+
+# Intelligence layer settings
+intelligence:
+  # Enable/disable intelligence features
+  enabled: true
+
+  # Market context enrichment
+  market_context:
+    enabled: true
+    cache_ttl_hours: 24
+    min_liquidity_score: 3
+
+  # Signal clustering (multiple signals for same ticker)
+  clustering:
+    enabled: true
+    window_hours: 6
+    confidence_boost_per_signal: 5
+    max_confidence_boost: 20
+
+  # Time decay adjustment
+  time_decay:
+    enabled: true
+    breaking_news_bonus: 10      # 0-15 min
+    fresh_news_bonus: 5          # 15-60 min
+    recent_news_bonus: 2         # 1-2 hours
+    stale_news_penalty: -5       # 4-8 hours
+    very_stale_penalty: -10      # 8+ hours
+
+  # Confidence calibration (learning from backtest results)
+  calibration:
+    enabled: true
+    min_sample_size: 20
+    max_adjustment: 20
+    persistence_path: data/calibration.json
+
+  # Source quality scoring
+  source_quality:
+    enabled: true
+    premium_bonus: 15            # Tier 1: WSJ, Bloomberg, Reuters
+    mainstream_bonus: 8          # Tier 2: CNBC, MarketWatch
+    community_bonus: 0           # Tier 3: Seeking Alpha
+    wire_penalty: -5             # Tier 4: PR Newswire
+    unknown_penalty: -10         # Tier 5: Unknown sources
+
+  # Cross-source deduplication
+  deduplication:
+    enabled: true
+    fuzzy_threshold: 0.85        # Headline similarity threshold
+    semantic_threshold: 0.70     # Token overlap threshold
+    window_hours: 24
+
+# Watchlist settings
+watchlist:
+  # Default minimum confidence for new watchlist items
+  default_min_confidence: 60
+
+  # Send special alerts for watchlist matches
+  send_alerts: true
+
+# Backtesting settings
+backtesting:
+  # Price data API (alpha_vantage, polygon, finnhub)
+  price_api: alpha_vantage
+  # API key is loaded from environment: PRICE_API_KEY
+
+  # Default holding period in hours
+  holding_period_hours: 1.0
+
+  # Win threshold percentage
+  win_threshold_pct: 0.5
+
+  # Rate limiting between API calls
+  api_delay_seconds: 0.5
+
+# Logging settings
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR
+  file: logs/stocktrading.log
+  max_size_mb: 10
+  backup_count: 5
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+
+# Data cleanup settings
+cleanup:
+  # Days to keep old signals
+  signal_retention_days: 90
+
+  # Days to keep old backtest results
+  backtest_retention_days: 180
+
+  # Run cleanup on startup
+  cleanup_on_startup: true

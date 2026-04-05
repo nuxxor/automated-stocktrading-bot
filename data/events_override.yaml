@@ -1,0 +1,122 @@
+# Manual event overrides for Polymarket signal bot
+#
+# IMPORTANT: These are OFFICIAL dates from Fed and BLS calendars
+# - FOMC: https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+# - CPI: https://www.bls.gov/schedule/news_release/cpi.htm
+#
+# Time format: "America/New_York@HH:MM" (will be converted to UTC at runtime)
+# This handles EST/EDT timezone changes automatically.
+
+events:
+  # ==========================================================================
+  # 2026 FOMC Statement Days (2nd day of each meeting)
+  # Source: Federal Reserve FOMC Calendar
+  # Statement released at 2:00 PM ET
+  # ==========================================================================
+  - type: FOMC
+    date: "2026-01-28"
+    time_local: "14:00"
+    timezone: "America/New_York"
+
+  - type: FOMC
+    date: "2026-03-18"
+    time_local: "14:00"
+    timezone: "America/New_York"
+
+  - type: FOMC
+    date: "2026-04-29"
+    time_local: "14:00"
+    timezone: "America/New_York"
+
+  - type: FOMC
+    date: "2026-06-17"
+    time_local: "14:00"
+    timezone: "America/New_York"
+
+  - type: FOMC
+    date: "2026-07-29"
+    time_local: "14:00"
+    timezone: "America/New_York"
+
+  - type: FOMC
+    date: "2026-09-16"
+    time_local: "14:00"
+    timezone: "America/New_York"
+
+  - type: FOMC
+    date: "2026-10-28"
+    time_local: "14:00"
+    timezone: "America/New_York"
+
+  - type: FOMC
+    date: "2026-12-09"
+    time_local: "14:00"
+    timezone: "America/New_York"
+
+  # ==========================================================================
+  # 2026 CPI Release Days
+  # Source: BLS CPI Release Schedule
+  # Released at 8:30 AM ET
+  #
+  # NOTE: These dates are from the official BLS schedule, NOT "2nd Tuesday" rule
+  # Always verify against: https://www.bls.gov/schedule/news_release/cpi.htm
+  # ==========================================================================
+  - type: CPI
+    date: "2026-01-13"  # NOT Jan 14
+    time_local: "08:30"
+    timezone: "America/New_York"
+
+  - type: CPI
+    date: "2026-02-11"
+    time_local: "08:30"
+    timezone: "America/New_York"
+
+  - type: CPI
+    date: "2026-03-11"
+    time_local: "08:30"
+    timezone: "America/New_York"
+
+  - type: CPI
+    date: "2026-04-10"
+    time_local: "08:30"
+    timezone: "America/New_York"
+
+  - type: CPI
+    date: "2026-05-12"
+    time_local: "08:30"
+    timezone: "America/New_York"
+
+  - type: CPI
+    date: "2026-06-10"
+    time_local: "08:30"
+    timezone: "America/New_York"
+
+  - type: CPI
+    date: "2026-07-14"
+    time_local: "08:30"
+    timezone: "America/New_York"
+
+  - type: CPI
+    date: "2026-08-12"
+    time_local: "08:30"
+    timezone: "America/New_York"
+
+  - type: CPI
+    date: "2026-09-11"
+    time_local: "08:30"
+    timezone: "America/New_York"
+
+  - type: CPI
+    date: "2026-10-14"  # Corrected from Oct 13
+    time_local: "08:30"
+    timezone: "America/New_York"
+
+  - type: CPI
+    date: "2026-11-12"
+    time_local: "08:30"
+    timezone: "America/New_York"
+
+  - type: CPI
+    date: "2026-12-10"
+    time_local: "08:30"
+    timezone: "America/New_York"
