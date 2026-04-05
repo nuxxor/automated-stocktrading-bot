@@ -1,4 +1,4 @@
-# Catalyst Radar
+# automated-stocktrading-bot
 
 Sanitized public copy of a real-time signal detection and market-monitoring system.
 
@@ -34,7 +34,7 @@ Enterprise-grade stock news signal detection system with real-time monitoring, T
 
 ```bash
 # Clone or download the project
-cd catalyst-radar
+cd automated-stocktrading-bot
 
 # Create virtual environment
 python3 -m venv venv
